@@ -1,22 +1,24 @@
 int NUM_QUADS = 40;
 float DEPTH = 700;  // Spaces quads apart more
-float SIZE_QUADS = 200;  
+float SIZE_QUADS = 200;
 
 float t = 0;
 float ROT_SPEED = 0.02;
 
 void setup() {
-  size(800, 800, P3D);
+  size(800, 600, P3D);
   windowMove(800, 100);  // Del this later, just so I don't have to move the window cos I'm lazy
 }
 
 void draw() {
   background(0);
   t += ROT_SPEED;
+  
+  rotateY(0.2);
+  rotateX(-0.1);
 
   rectMode(CENTER);
   noStroke();
-  fill(200, 50, 150, 70);
 
   translate(width/2, height/2, 0);  // Centre everything
 
@@ -28,6 +30,13 @@ void draw() {
     translate(0, wobble, normDepth * DEPTH);
     float quadSize = SIZE_QUADS * (1.0 + 0.1*sin(normDepth*3 + t));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
 
+
+    float colourIncrement = map(i, 0, NUM_QUADS, 0, 1);
+    int colourFrom = color(100, 100, 255);
+    int colourTo = color(255, 100, 200);
+    int colour = lerpColor(colourFrom, colourTo, colourIncrement);  // Creates a gradient - colour based on quad's pos
+
+    fill(red(colour), green(colour), blue(colour), 70);
     rect(0, 0, quadSize, quadSize);
     popMatrix();
   }
