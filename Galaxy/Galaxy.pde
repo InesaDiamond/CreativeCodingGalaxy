@@ -1,5 +1,6 @@
 int NUM_QUADS = 40;
 float DEPTH = 700;  // Spaces quads apart more
+float SIZE_QUADS = 200;  
 
 float t = 0;
 float ROT_SPEED = 0.02;
@@ -25,7 +26,9 @@ void draw() {
 
     pushMatrix();
     translate(0, wobble, normDepth * DEPTH);
-    rect(0, 0, 400, 200);
+    float quadSize = SIZE_QUADS * (1.0 + 0.1*sin(normDepth*3 + t));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
+
+    rect(0, 0, quadSize, quadSize);
     popMatrix();
   }
 }
