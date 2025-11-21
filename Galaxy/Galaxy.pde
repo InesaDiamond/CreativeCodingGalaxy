@@ -1,4 +1,4 @@
-int NUM_QUADS = 40;
+int NUM_QUADS = 30;
 float DEPTH = 700;  // Spaces quads apart more
 int SIZE_QUADS = 400;
 
@@ -15,7 +15,7 @@ void setup() {
   blendMode(ADD);
   smooth(10);
 
-  neb = new NebulaTexture(400, 0.01, 4, 120);  // 400 works best
+  neb = new NebulaTexture(400, 0.02, 4, 120);  // 400 works best
   nebTex = neb.generate();
 }
 

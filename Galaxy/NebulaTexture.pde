@@ -41,7 +41,8 @@ class NebulaTexture {
 
         float mask = exp(-r2 * fadeFac);  // fade out at edges - with fade factor
 
-        int brightness = int(mask * n * brightFac);
+        float nContast = pow(n, 1.2);
+        int brightness = int(mask * nContast * brightFac);
 
         int col = color(brightness, brightness, brightness);
 
