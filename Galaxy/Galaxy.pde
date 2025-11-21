@@ -1,9 +1,9 @@
 int NUM_QUADS = 40;
 float DEPTH = 700;  // Spaces quads apart more
-int SIZE_QUADS = 200;
+int SIZE_QUADS = 250;
 
 float t = 0;
-float ROT_SPEED = 0.02;
+float ROT_SPEED = 0.01;
 
 NebulaTexture neb;
 PGraphics nebTex;
@@ -13,8 +13,9 @@ void setup() {
   size(800, 600, P3D);
   windowMove(800, 100);  // Del this later, just so I don't have to move the window cos I'm lazy
   blendMode(ADD);
+  smooth(10);
 
-  neb = new NebulaTexture(400, 0.01);  // 400 works best
+  neb = new NebulaTexture(400, 0.01, 4, 120);  // 400 works best
   nebTex = neb.generate();
 }
 
@@ -22,8 +23,8 @@ void draw() {
   background(0);
   t += ROT_SPEED;
 
-  rotateY(0.2);
-  rotateX(-0.1);
+  rotateY(0.07);
+  rotateX(-0.2);
 
   rectMode(CENTER);
   noStroke();

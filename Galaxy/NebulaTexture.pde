@@ -2,10 +2,14 @@ class NebulaTexture {
 
   int size;
   float inc;
+  float fadeFac;
+  int brightFac;
 
-  NebulaTexture(int size, float inc) {
+  NebulaTexture(int size, float inc, float fadeFac, int brightFac) {
     this.size = size;
     this.inc = inc;
+    this.fadeFac = fadeFac; 
+    this.brightFac = brightFac; 
   }
 
   // Creates the texture for the nebula
@@ -29,15 +33,15 @@ class NebulaTexture {
 
         // Normalise cords between -1 to 1, with 0 as the centre - for some reason maths doesn't work when i do it on the same line so have to use u1 and v1
         float u1 = x - size / 2;
-        float u = u1 / (size / 2);
+        float u = u1 / (size / 2) / 1.5;  // dev by 1.5 to make it wider
         float v1 = y - size / 2;
         float v = v1 / (size / 2);
         
         float r2 = u*u + v*v;
 
-        float mask = exp(-r2 * 3);  // fade out at edges - with fade factor
+        float mask = exp(-r2 * fadeFac);  // fade out at edges - with fade factor
 
-        int brightness = int(mask * n * 255);
+        int brightness = int(mask * n * brightFac);
 
         int col = color(brightness, brightness, brightness);
 
