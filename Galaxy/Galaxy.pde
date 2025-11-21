@@ -1,6 +1,6 @@
 int NUM_QUADS = 40;
 float DEPTH = 700;  // Spaces quads apart more
-int SIZE_QUADS = 250;
+int SIZE_QUADS = 400;
 
 float t = 0;
 float ROT_SPEED = 0.01;
@@ -24,7 +24,7 @@ void draw() {
   t += ROT_SPEED;
 
   rotateY(0.07);
-  rotateX(-0.2);
+  rotateX(-0.3);
 
   rectMode(CENTER);
   noStroke();
@@ -36,9 +36,10 @@ void draw() {
     float wobble = 30 * sin(normDepth * 3 + t);  // Vertical wobble for the quad
 
     pushMatrix();
+    rotateZ(normDepth);
+    
     translate(0, wobble, normDepth * DEPTH);
     float quadSize = SIZE_QUADS * (1 + 0.1 * sin(normDepth * 3 + t));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
-
 
     float colourIncrement = map(i, 0, NUM_QUADS, 0, 1);
     int colourFrom = color(100, 100, 255);
