@@ -22,11 +22,12 @@ void setup() {
     700, // depth
     400, // quadSize
     30, // wobbleAmount
-    1, // rotateSpeedZ
+    1,  // rotSpeedZ
+    0, // tDisplacement
     color(100, 100, 255),
     color(255, 100, 200),
-    0, // x pos
-    0, // y pos
+    -20, // x pos
+    -20, // y pos
     -0.3, // rotX
     0.07  // rotY
     );
@@ -36,13 +37,14 @@ void setup() {
     700, // depth
     400, // quadSize
     30, // wobbleAmount
-    2, // rotateSpeedZ
+    2,
+    1,
     color(50, 150, 255),
     color(50, 50, 255),
     200,
     200,
     0,
-    0
+    -0.4
     );
 }
 
@@ -50,13 +52,10 @@ void draw() {
   background(0);
   t += ROT_SPEED;
 
-  //rotateX(-0.3);
-  //rotateY(0.07);
-
   rectMode(CENTER);
   noStroke();
 
-  translate(width / 2 - 50, height / 2 - 50, 0);  // Centre everything then translate slightly up and left
+  translate(width / 2, height / 2, 0);  // Centre everything
 
   pinkNeb.create(nebTex, t);
   blueNeb.create(nebTex, t);
