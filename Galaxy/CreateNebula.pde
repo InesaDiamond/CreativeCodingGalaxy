@@ -8,9 +8,15 @@ class CreateNebula {
 
   color colourFrom, colourTo;
 
+  float xPos;
+  float yPos;
+  
+  float rotX;
+  float rotY;
+
   CreateNebula(int numQuads, float depth, float sizeQuads,
-                 float wobbleAmount, float rotSpeedZ,
-                 color colourFrom, color colourTo) {
+    float wobbleAmount, float rotSpeedZ,
+    color colourFrom, color colourTo, float xPos, float yPos, float rotX, float rotY) {
 
     this.numQuads = numQuads;
     this.depth = depth;
@@ -20,9 +26,21 @@ class CreateNebula {
 
     this.colourFrom = colourFrom;
     this.colourTo = colourTo;
+
+    this.xPos = xPos;
+    this.yPos = yPos;
+    
+    this.rotX = rotX;
+    this.rotY = rotY;
   }
 
   void create(PGraphics nebTex, float t) {
+
+    pushMatrix();
+    translate(xPos, yPos);
+
+    rotateY(rotY);
+    rotateX(rotX);
 
     for (int i = 0; i < numQuads; i++) {
 
@@ -46,5 +64,6 @@ class CreateNebula {
 
       popMatrix();
     }
+    popMatrix();
   }
 }

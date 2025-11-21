@@ -8,21 +8,22 @@ class NebulaTexture {
   NebulaTexture(int size, float inc, float fadeFac, int brightFac) {
     this.size = size;
     this.inc = inc;
-    this.fadeFac = fadeFac; 
-    this.brightFac = brightFac; 
+    this.fadeFac = fadeFac;
+    this.brightFac = brightFac;
   }
 
   // Creates the texture for the nebula
   PGraphics generate() {
     PGraphics pg = createGraphics(size, size, P2D);
+
+    pg.beginDraw();
+    pg.clear();
     pg.loadPixels();
 
     int x = 0;
     int y = 0;
 
     float yoff = 0;
-
-    loadPixels();
 
     // Perlin noise
     for (y = 0; y < height; y++) {
@@ -36,15 +37,15 @@ class NebulaTexture {
         float u = u1 / (size / 2) / 1.5;  // dev by 1.5 to make it wider
         float v1 = y - size / 2;
         float v = v1 / (size / 2);
-        
+
         float r2 = u*u + v*v;
 
         float mask = exp(-r2 * fadeFac);  // fade out at edges - with fade factor
 
         float nContast = pow(n, 1.2);
-        int brightness = int(mask * nContast * brightFac);
+        float alpha = mask * nContast * brightFac;
 
-        int col = color(brightness, brightness, brightness);
+        int col = color(255, 255, 255, alpha);
 
         pg.pixels[x + y * width] = col;
 
@@ -54,6 +55,7 @@ class NebulaTexture {
     }
 
     pg.updatePixels();
+    pg.endDraw();
     return pg;
   }
 }
