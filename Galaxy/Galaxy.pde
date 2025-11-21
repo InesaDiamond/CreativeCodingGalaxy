@@ -12,6 +12,7 @@ PGraphics nebTex;
 void setup() {
   size(800, 600, P3D);
   windowMove(800, 100);  // Del this later, just so I don't have to move the window cos I'm lazy
+  blendMode(ADD);
 
   neb = new NebulaTexture(400, 0.01);  // 400 works best
   nebTex = neb.generate();
@@ -35,7 +36,7 @@ void draw() {
 
     pushMatrix();
     translate(0, wobble, normDepth * DEPTH);
-    float quadSize = SIZE_QUADS * (1.0 + 0.1 * sin(normDepth * 3 + t));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
+    float quadSize = SIZE_QUADS * (1 + 0.1 * sin(normDepth * 3 + t));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
 
 
     float colourIncrement = map(i, 0, NUM_QUADS, 0, 1);
