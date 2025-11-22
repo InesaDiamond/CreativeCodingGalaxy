@@ -27,7 +27,7 @@ void setup() {
   pinkNeb = new CreateNebula(
     30, // numQuads
     700, // depth
-    400, // quadSize
+    700, // quadSize
     20, // wobbleAmount
     1, // rotSpeedZ
     0, // tDisplacement
@@ -35,6 +35,7 @@ void setup() {
     color(255, 100, 200),
     -200, // x pos
     -200, // y pos
+    -100, // z pos
     -0.15, // rotX
     0  // rotY
     );
@@ -42,7 +43,7 @@ void setup() {
   orangeNeb = new CreateNebula(
     30, // numQuads
     700, // depth
-    600, // quadSize
+    700, // quadSize
     20, // wobbleAmount
     -2, // rotSpeedZ
     6, // tDisplacement
@@ -50,6 +51,7 @@ void setup() {
     color(200, 150, 50),
     200, // x pos
     -200, // y pos
+    100, // z pos
     0, // rotX
     0  // rotY
     );
@@ -57,7 +59,7 @@ void setup() {
   greenNeb = new CreateNebula(
     30, // numQuads
     700, // depth
-    550, // quadSize
+    700, // quadSize
     20, // wobbleAmount
     -1,
     5,
@@ -65,6 +67,7 @@ void setup() {
     color(50, 255, 150),
     -200,
     200,
+    100, // z pos
     0.2,
     0
     );
@@ -72,14 +75,15 @@ void setup() {
   blueNeb = new CreateNebula(
     30, // numQuads
     700, // depth
-    670, // quadSize
+    700, // quadSize
     20, // wobbleAmount
     1.3,
     2,
     color(50, 200, 255),
     color(50, 50, 255),
     200,
-    220,
+    200,
+    -100, // z pos
     0,
     0
     );
