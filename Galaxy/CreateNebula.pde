@@ -54,7 +54,7 @@ class CreateNebula {
     for (int i = 0; i < numQuads; i++) {
 
       float normDepth = map(i, 0, numQuads - 1, -0.5, 0.5);  // Normalise depth value - takes each quads index i and converts it into a number between -0.5 and +0.5
-      float wobble = wobbleAmount * sin(normDepth * 3 + t + tDisplacement);  // Vertical wobble for the quad
+      float wobble = wobbleAmount * sin(normDepth * 4 + t + tDisplacement);  // Vertical wobble for the quad
 
       pushMatrix();
       rotateZ(normDepth * rotSpeedZ);

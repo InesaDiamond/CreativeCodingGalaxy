@@ -2,7 +2,7 @@ float t = 0;
 float ROT_SPEED = 0.01;
 
 float CAM_DIST = 1000;
-float CAM_SPEED = 0.01;
+float CAM_SPEED = 0;
 float camAngle = 0;
 
 NebulaTexture neb;
@@ -28,7 +28,7 @@ void setup() {
     30, // numQuads
     700, // depth
     700, // quadSize
-    20, // wobbleAmount
+    40, // wobbleAmount
     1, // rotSpeedZ
     0, // tDisplacement
     color(100, 100, 255),
@@ -44,23 +44,23 @@ void setup() {
     30, // numQuads
     700, // depth
     700, // quadSize
-    20, // wobbleAmount
+    40, // wobbleAmount
     -2, // rotSpeedZ
-    6, // tDisplacement
+    2, // tDisplacement
     color(150, 50, 50),
     color(200, 150, 50),
     200, // x pos
     -200, // y pos
     100, // z pos
     0, // rotX
-    0  // rotY
+    -0.2  // rotY
     );
 
   greenNeb = new CreateNebula(
     30, // numQuads
     700, // depth
     700, // quadSize
-    20, // wobbleAmount
+    40, // wobbleAmount
     -1,
     5,
     color(250, 200, 0),
@@ -75,14 +75,14 @@ void setup() {
   blueNeb = new CreateNebula(
     30, // numQuads
     700, // depth
-    700, // quadSize
-    20, // wobbleAmount
+    750, // quadSize
+    40, // wobbleAmount
     1.3,
     2,
     color(50, 200, 255),
     color(50, 50, 255),
-    200,
-    200,
+    220,
+    230,
     -100, // z pos
     0,
     0
