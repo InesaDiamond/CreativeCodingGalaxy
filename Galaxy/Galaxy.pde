@@ -1,6 +1,10 @@
 float t = 0;
 float ROT_SPEED = 0.01;
 
+float CAM_DIST = 1000;
+float CAM_SPEED = 0.01;
+float camAngle = 0;
+
 NebulaTexture neb;
 PGraphics nebTex;
 CreateNebula pinkNeb;
@@ -28,7 +32,7 @@ void setup() {
     0, // tDisplacement
     color(100, 100, 255),
     color(255, 100, 200),
-    -10, // x pos
+    -200, // x pos
     0, // y pos
     -0.4, // rotX
     0.1  // rotY
@@ -43,10 +47,10 @@ void setup() {
     6, // tDisplacement
     color(150, 50, 50),
     color(200, 150, 50),
-    370, // x pos
+    200, // x pos
     -40, // y pos
-    0.2, // rotX
-    -0.2  // rotY
+    -0.5, // rotX
+    0.6  // rotY
     );
 
   greenNeb = new CreateNebula(
@@ -58,7 +62,7 @@ void setup() {
     5,
     color(250, 200, 0),
     color(50, 255, 150),
-    0,
+    -200,
     250,
     0.55,
     0.55
@@ -73,24 +77,34 @@ void setup() {
     2,
     color(50, 200, 255),
     color(50, 50, 255),
-    330,
+    200,
     320,
-    -0.05,
-    -0.6
+    0.2,
+    -0.4
     );
 }
 
 void draw() {
   background(0);
   t += ROT_SPEED;
+  camAngle += CAM_SPEED;
+  
+  camera(width/2, height/2, CAM_DIST, width/2.0, height/2.0, 0, 0, 1, 0);
 
   rectMode(CENTER);
   noStroke();
 
   translate(width / 2, height / 2, 0);  // Centre everything
+  
+  rotateY(camAngle);
+  
+  // Check
+  fill(255);
+  rect(100, 100, 100, 100);
+  noFill();
 
-  pinkNeb.create(nebTex, t);
-  orangeNeb.create(nebTex, t);
-  greenNeb.create(nebTex, t);
-  blueNeb.create(nebTex, t);
+  pinkNeb.create(nebTex, t, camAngle);
+  orangeNeb.create(nebTex, t, camAngle);
+  greenNeb.create(nebTex, t, camAngle);
+  blueNeb.create(nebTex, t, camAngle);
 }

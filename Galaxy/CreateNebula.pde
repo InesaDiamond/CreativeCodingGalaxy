@@ -36,10 +36,13 @@ class CreateNebula {
     this.rotY = rotY;
   }
 
-  void create(PGraphics nebTex, float t) {
+  void create(PGraphics nebTex, float t, float camAngle) {
 
     pushMatrix();
     translate(xPos, yPos);
+    
+    // Always face the camera
+    rotateY(-camAngle);
 
     rotateY(rotY);
     rotateX(rotX);
@@ -52,7 +55,7 @@ class CreateNebula {
       pushMatrix();
       rotateZ(normDepth * rotSpeedZ);
 
-      translate(0, wobble, normDepth * depth);
+      translate(xPos, wobble, normDepth * depth);
 
       float quadSize = sizeQuads * (1 + 0.1 * sin(normDepth * 3 + t + tDisplacement));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
 
