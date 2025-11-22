@@ -14,8 +14,9 @@ CreateNebula blueNeb;
 
 
 void setup() {
-  size(800, 600, P3D);
+  size(800, 800, P3D);
   windowMove(800, 100);  // Del this later, just so I don't have to move the window cos I'm lazy
+  pixelDensity(1);
   blendMode(ADD);
   smooth(10);
   hint(DISABLE_DEPTH_TEST);
@@ -26,16 +27,16 @@ void setup() {
   pinkNeb = new CreateNebula(
     30, // numQuads
     700, // depth
-    550, // quadSize
+    400, // quadSize
     20, // wobbleAmount
     1, // rotSpeedZ
     0, // tDisplacement
     color(100, 100, 255),
     color(255, 100, 200),
     -200, // x pos
-    0, // y pos
-    -0.4, // rotX
-    0.1  // rotY
+    -200, // y pos
+    -0.15, // rotX
+    0  // rotY
     );
 
   orangeNeb = new CreateNebula(
@@ -48,9 +49,9 @@ void setup() {
     color(150, 50, 50),
     color(200, 150, 50),
     200, // x pos
-    -40, // y pos
-    -0.5, // rotX
-    0.6  // rotY
+    -200, // y pos
+    0, // rotX
+    0  // rotY
     );
 
   greenNeb = new CreateNebula(
@@ -63,9 +64,9 @@ void setup() {
     color(250, 200, 0),
     color(50, 255, 150),
     -200,
-    250,
-    0.55,
-    0.55
+    200,
+    0.2,
+    0
     );
 
   blueNeb = new CreateNebula(
@@ -78,9 +79,9 @@ void setup() {
     color(50, 200, 255),
     color(50, 50, 255),
     200,
-    320,
-    0.2,
-    -0.4
+    220,
+    0,
+    0
     );
 }
 
@@ -98,11 +99,6 @@ void draw() {
   
   rotateY(camAngle);
   
-  // Check
-  fill(255);
-  rect(100, 100, 100, 100);
-  noFill();
-
   pinkNeb.create(nebTex, t, camAngle);
   orangeNeb.create(nebTex, t, camAngle);
   greenNeb.create(nebTex, t, camAngle);

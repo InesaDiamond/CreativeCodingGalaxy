@@ -11,7 +11,7 @@ class CreateNebula {
 
   float xPos;
   float yPos;
-  
+
   float rotX;
   float rotY;
 
@@ -31,7 +31,7 @@ class CreateNebula {
 
     this.xPos = xPos;
     this.yPos = yPos;
-    
+
     this.rotX = rotX;
     this.rotY = rotY;
   }
@@ -40,7 +40,7 @@ class CreateNebula {
 
     pushMatrix();
     translate(xPos, yPos);
-    
+
     // Always face the camera
     rotateY(-camAngle);
 
@@ -55,7 +55,7 @@ class CreateNebula {
       pushMatrix();
       rotateZ(normDepth * rotSpeedZ);
 
-      translate(xPos, wobble, normDepth * depth);
+      translate(0, wobble, normDepth * depth);
 
       float quadSize = sizeQuads * (1 + 0.1 * sin(normDepth * 3 + t + tDisplacement));  // Makes it look like it's moving fowards/back - changed size instead of z because changing z would make the spacing inconsistent
 
