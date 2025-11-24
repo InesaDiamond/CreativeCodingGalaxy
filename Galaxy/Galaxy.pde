@@ -12,6 +12,9 @@ CreateNebula orangeNeb;
 CreateNebula greenNeb;
 CreateNebula blueNeb;
 
+String[] songsData;
+ArrayList<Song> songs = new ArrayList<Song>();
+VisualiseSongs vis;
 
 void setup() {
   size(800, 800, P3D);
@@ -20,6 +23,22 @@ void setup() {
   blendMode(ADD);
   smooth(10);
   hint(DISABLE_DEPTH_TEST);
+
+
+  // Load CSV
+  songsData = loadStrings("Songs.csv");
+
+  for (String row : songsData) {
+    String[] data = split(row, ',');
+    String timeOfDay = data[0].trim();
+    String genre = data[1].trim();
+
+    Song s = new Song(timeOfDay, genre);
+    songs.add(s);
+  }
+
+  vis = new VisualiseSongs(songs);
+
 
   neb = new NebulaTexture(400, 0.02, 4, 120);  // 400 works best
   nebTex = neb.generate();
@@ -93,18 +112,20 @@ void draw() {
   background(0);
   t += ROT_SPEED;
   camAngle += CAM_SPEED;
-  
+
   camera(width/2, height/2, CAM_DIST, width/2.0, height/2.0, 0, 0, 1, 0);
 
   rectMode(CENTER);
   noStroke();
 
   translate(width / 2, height / 2, 0);  // Centre everything
-  
+
   rotateY(camAngle);
-  
+
   pinkNeb.create(nebTex, t, camAngle);
   orangeNeb.create(nebTex, t, camAngle);
   greenNeb.create(nebTex, t, camAngle);
   blueNeb.create(nebTex, t, camAngle);
+
+  vis.visualise();
 }
