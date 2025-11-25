@@ -147,5 +147,7 @@ void draw() {
   greenNeb.create(nebTex, t, camAngle);
   blueNeb.create(nebTex, t, camAngle);
 
+  blendMode(BLEND);
   vis.visualise();
+  blendMode(ADD);
 }

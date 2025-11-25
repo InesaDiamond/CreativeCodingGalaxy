@@ -28,7 +28,7 @@ class VisualiseSongs {
     this.dayPos = dayPos;
     this.eveningPos = eveningPos;
     this.nightPos = nightPos;
-    
+
     assignPositions();
   }
 
@@ -52,6 +52,16 @@ class VisualiseSongs {
       s.pos = new PVector(basePos.x + rx, basePos.y + ry, basePos.z + rz);
     }
   }
+  
+  // Give each star a colour based on genre
+  color genreColour(String g) {
+    if (g.equals("Pop")) return color(255, 150, 220);
+    if (g.equals("Rock")) return color(255, 120, 80);
+    if (g.equals("Indie")) return color(120, 200, 255);
+
+    return color(200); // Gray if unknown
+  }
+
 
   // Places the "stars" in the correct place
   void visualise() {
@@ -63,7 +73,7 @@ class VisualiseSongs {
       translate(s.pos.x, s.pos.y, s.pos.z);
 
       noStroke();
-      fill(255);
+      fill(genreColour(s.genre));
       sphere(4);
 
       popMatrix();
