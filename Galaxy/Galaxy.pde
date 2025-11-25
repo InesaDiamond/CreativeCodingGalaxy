@@ -1,12 +1,12 @@
 float t = 0;
-float ROT_SPEED = 0.01;
+float ROT_SPEED = 0.02;
 
 int NUM_STARS = 500;
 float[] starPosX = new float[NUM_STARS];
 float[] starPosY = new float[NUM_STARS];
 float[] starPosZ = new float[NUM_STARS];
 
-float CAM_DIST = 1000;
+float CAM_DIST = 1200;
 float CAM_SPEED = 0.005;
 float camAngle = 0;
 
@@ -35,10 +35,10 @@ void setup() {
   hint(DISABLE_DEPTH_TEST);
 
   // Positions of each nebula
-  morningPos = new PVector(-200, -200, -100);
-  dayPos     = new PVector(200, -200, 100);
-  eveningPos = new PVector(-200, 200, 100);
-  nightPos   = new PVector(220, 230, -100);
+  morningPos = new PVector(-350, -250, -200);
+  dayPos = new PVector(350, -250, 200);
+  eveningPos = new PVector(-350, 250, 200);
+  nightPos = new PVector(370, 280, -200);
 
 
   // Load data
@@ -73,13 +73,12 @@ void setup() {
     700, // depth
     700, // quadSize
     40, // wobbleAmount
-    2, // rotSpeedZ
+    5, // wobbleSpeed
+    3, // rotSpeedZ
     0, // tDisplacement
     color(100, 100, 255),
     color(255, 100, 200),
-    -200, // x pos
-    -200, // y pos
-    -100, // z pos
+    morningPos, // Positon
     -0.15, // rotX
     0  // rotY
     );
@@ -89,13 +88,12 @@ void setup() {
     700, // depth
     700, // quadSize
     40, // wobbleAmount
+    10, // wobbleSpeed
     -2, // rotSpeedZ
     2, // tDisplacement
     color(150, 50, 50),
     color(200, 150, 50),
-    200, // x pos
-    -200, // y pos
-    100, // z pos
+    dayPos, // Positon
     0, // rotX
     -0.2  // rotY
     );
@@ -105,13 +103,12 @@ void setup() {
     700, // depth
     700, // quadSize
     40, // wobbleAmount
+    7, // wobbleSpeed
     -2,
     5,
     color(250, 200, 0),
     color(50, 255, 150),
-    -200,
-    200,
-    100, // z pos
+    eveningPos, // Positon
     0.2,
     0
     );
@@ -121,13 +118,12 @@ void setup() {
     700, // depth
     750, // quadSize
     40, // wobbleAmount
+    5, // wobbleSpeed
     2.3,
     2,
     color(50, 200, 255),
     color(50, 50, 255),
-    220,
-    230,
-    -100, // z pos
+    nightPos, // Positon
     0,
     0
     );

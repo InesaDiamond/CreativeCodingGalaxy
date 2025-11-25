@@ -10,9 +10,7 @@ class CreateNebula {
 
   color colourFrom, colourTo;
 
-  float xPos;
-  float yPos;
-  float zPos;
+  PVector nebulaPos;
 
   float rotX;
   float rotY;
@@ -20,7 +18,7 @@ class CreateNebula {
   CreateNebula(int numQuads, float depth, float sizeQuads,
     float wobbleAmount, float wobbleSpeed, float rotSpeedZ, float tDisplacement,
     color colourFrom, color colourTo,
-    float xPos, float yPos, float zPos,
+    PVector nebulaPos,
     float rotX, float rotY) {
 
     this.numQuads = numQuads;
@@ -34,9 +32,7 @@ class CreateNebula {
     this.colourFrom = colourFrom;
     this.colourTo = colourTo;
 
-    this.xPos = xPos;
-    this.yPos = yPos;
-    this.zPos = zPos;
+    this.nebulaPos = nebulaPos;
 
     this.rotX = rotX;
     this.rotY = rotY;
@@ -45,7 +41,7 @@ class CreateNebula {
   void create(PGraphics nebTex, float t, float camAngle) {
 
     pushMatrix();
-    translate(xPos, yPos, zPos);
+    translate(nebulaPos.x, nebulaPos.y, nebulaPos.z);
 
     // Always face the camera
     rotateY(-camAngle);
