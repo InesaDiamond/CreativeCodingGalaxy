@@ -5,6 +5,11 @@ float CAM_DIST = 1000;
 float CAM_SPEED = 0;
 float camAngle = 0;
 
+PVector morningPos;
+PVector dayPos;
+PVector eveningPos;
+PVector nightPos;
+
 NebulaTexture neb;
 PGraphics nebTex;
 CreateNebula pinkNeb;
@@ -24,8 +29,14 @@ void setup() {
   smooth(10);
   hint(DISABLE_DEPTH_TEST);
 
+  // Positions of each nebula
+  morningPos = new PVector(-200, -200, -100);
+  dayPos     = new PVector(200, -200, 100);
+  eveningPos = new PVector(-200, 200, 100);
+  nightPos   = new PVector(220, 230, -100);
 
-  // Load CSV
+
+  // Load data
   songsData = loadStrings("Songs.csv");
 
   for (String row : songsData) {
@@ -37,12 +48,21 @@ void setup() {
     songs.add(s);
   }
 
-  vis = new VisualiseSongs(songs);
+
+  // Visualising data
+  vis = new VisualiseSongs(
+    songs,
+    morningPos,
+    dayPos,
+    eveningPos,
+    nightPos
+    );
 
 
   neb = new NebulaTexture(400, 0.02, 4, 120);  // 400 works best
   nebTex = neb.generate();
 
+  // Nebulas
   pinkNeb = new CreateNebula(
     30, // numQuads
     700, // depth
