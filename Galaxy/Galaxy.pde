@@ -1,8 +1,13 @@
 float t = 0;
 float ROT_SPEED = 0.01;
 
+int NUM_STARS = 500;
+float[] starPosX = new float[NUM_STARS];
+float[] starPosY = new float[NUM_STARS];
+float[] starPosZ = new float[NUM_STARS];
+
 float CAM_DIST = 1000;
-float CAM_SPEED = 0;
+float CAM_SPEED = 0.005;
 float camAngle = 0;
 
 PVector morningPos;
@@ -22,11 +27,11 @@ ArrayList<Song> songs = new ArrayList<Song>();
 VisualiseSongs vis;
 
 void setup() {
-  size(800, 800, P3D);
+  size(1000, 1000, P3D);
   windowMove(800, 100);  // Del this later, just so I don't have to move the window cos I'm lazy
   pixelDensity(1);
   blendMode(ADD);
-  smooth(10);
+  smooth(5);
   hint(DISABLE_DEPTH_TEST);
 
   // Positions of each nebula
@@ -68,7 +73,7 @@ void setup() {
     700, // depth
     700, // quadSize
     40, // wobbleAmount
-    1, // rotSpeedZ
+    2, // rotSpeedZ
     0, // tDisplacement
     color(100, 100, 255),
     color(255, 100, 200),
@@ -100,7 +105,7 @@ void setup() {
     700, // depth
     700, // quadSize
     40, // wobbleAmount
-    -1,
+    -2,
     5,
     color(250, 200, 0),
     color(50, 255, 150),
@@ -116,7 +121,7 @@ void setup() {
     700, // depth
     750, // quadSize
     40, // wobbleAmount
-    1.3,
+    2.3,
     2,
     color(50, 200, 255),
     color(50, 50, 255),
@@ -126,6 +131,13 @@ void setup() {
     0,
     0
     );
+    
+    
+    for (int i = 0; i < NUM_STARS; i++) {
+      starPosX[i] = random(300 - width, width - 300);
+      starPosY[i] = random(300 - height, height - 300);
+      starPosZ[i] = random(300 - CAM_DIST, CAM_DIST - 300);
+    }
 }
 
 void draw() {
@@ -147,7 +159,16 @@ void draw() {
   greenNeb.create(nebTex, t, camAngle);
   blueNeb.create(nebTex, t, camAngle);
 
-  blendMode(BLEND);
-  vis.visualise();
-  blendMode(ADD);
+  vis.visualise(camAngle);
+  
+  for (int i = 0; i < NUM_STARS; i++) {
+    pushMatrix();
+    
+    fill(255, 255, 255, 150);
+    translate(starPosX[i], starPosY[i], starPosZ[i]);
+    sphere(0.3);
+    
+    popMatrix();
+    } 
+  
 }

@@ -52,19 +52,39 @@ class VisualiseSongs {
       s.pos = new PVector(basePos.x + rx, basePos.y + ry, basePos.z + rz);
     }
   }
-  
+
   // Give each star a colour based on genre
   color genreColour(String g) {
-    if (g.equals("Pop")) return color(255, 150, 220);
-    if (g.equals("Rock")) return color(255, 120, 80);
-    if (g.equals("Indie")) return color(120, 200, 255);
+    if (g.equals("Pop")) return color(200, 0, 255);
+    if (g.equals("Rock")) return color(255, 0, 0);
+    if (g.equals("Indie")) return color(0, 255, 200);
 
     return color(200); // Gray if unknown
   }
 
+  void drawStar(color colour, float size) {
+
+    blendMode(BLEND);
+    
+    fill(colour);
+    noStroke();
+
+    beginShape();
+    vertex(0, -size); // top
+    vertex(size * 0.15, -size * 0.25);  
+    vertex(size * 0.6, 0); // right
+    vertex(size * 0.15, size * 0.25);  
+    vertex(0, size); // bottom
+    vertex(-size * 0.15, size * 0.25);  
+    vertex(-size * 0.6, 0); // left
+    vertex(-size * 0.15, -size * 0.25);  
+    endShape(CLOSE);
+    
+    blendMode(ADD);
+  }
 
   // Places the "stars" in the correct place
-  void visualise() {
+  void visualise(float camAngle) {
 
     for (Song s : songs) {
 
@@ -72,9 +92,12 @@ class VisualiseSongs {
 
       translate(s.pos.x, s.pos.y, s.pos.z);
 
-      noStroke();
-      fill(genreColour(s.genre));
-      sphere(4);
+      color colour = genreColour(s.genre);
+      
+      rotateY(-camAngle);
+      
+      drawStar(colour, 6);
+      drawStar(color(255, 255, 255, 230), 5);
 
       popMatrix();
     }
