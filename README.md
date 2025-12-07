@@ -27,8 +27,11 @@ A processing sketch of a galaxy visualising the music I listened to
 
 ## Data Collection
 I collected my data using lastFM to track the songs I listened to and what time I listened to them
+
 I wrote a small python script to grab the song title, artist, and time listened, and put the data into a csv
+
 There were a lot of songs so I put the songs and artists into chat GPT to get the genre for each one - This is the only place I used AI
+
 Then I updated the csv manually
 
 ---
