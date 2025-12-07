@@ -46,10 +46,11 @@ void setup() {
 
   for (String row : songsData) {
     String[] data = split(row, ',');
-    String timeOfDay = data[0].trim();
+    String timePlayed = data[0].trim();
+    int hour = int(split(timePlayed, ":")[0]);
     String genre = data[1].trim();
-
-    Song s = new Song(timeOfDay, genre);
+    
+    Song s = new Song(hour, genre);
     songs.add(s);
   }
 
@@ -127,13 +128,13 @@ void setup() {
     0,
     0
     );
-    
-    
-    for (int i = 0; i < NUM_STARS; i++) {
-      starPosX[i] = random(300 - width, width - 300);
-      starPosY[i] = random(300 - height, height - 300);
-      starPosZ[i] = random(300 - CAM_DIST, CAM_DIST - 300);
-    }
+
+
+  for (int i = 0; i < NUM_STARS; i++) {
+    starPosX[i] = random(300 - width, width - 300);
+    starPosY[i] = random(300 - height, height - 300);
+    starPosZ[i] = random(300 - CAM_DIST, CAM_DIST - 300);
+  }
 }
 
 void draw() {
@@ -156,15 +157,14 @@ void draw() {
   blueNeb.create(nebTex, t, camAngle);
 
   vis.visualise(camAngle);
-  
+
   for (int i = 0; i < NUM_STARS; i++) {
     pushMatrix();
-    
+
     fill(255, 255, 255, 150);
     translate(starPosX[i], starPosY[i], starPosZ[i]);
     sphere(0.3);
-    
+
     popMatrix();
-    } 
-  
+  }
 }

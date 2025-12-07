@@ -1,11 +1,11 @@
 class Song {
 
-  String timeOfDay;
+  int hour;
   String genre;
   PVector pos;
 
-  Song(String timeOfDay, String genre) {
-    this.timeOfDay = timeOfDay;
+  Song(int hour, String genre) {
+    this.hour = hour;
     this.genre = genre;
     pos = null;
   }
@@ -40,10 +40,18 @@ class VisualiseSongs {
     for (Song s : songs) {
       PVector basePos; // Base position
 
-      if (s.timeOfDay.equals("Morning")) basePos = morningPos;
-      else if (s.timeOfDay.equals("Day")) basePos = dayPos;
-      else if (s.timeOfDay.equals("Evening")) basePos = eveningPos;
-      else basePos = nightPos;
+      int hour = s.hour;
+
+      // Find time of day
+      if (hour >= 6 && hour < 12) {
+        basePos = morningPos;
+      } else if (hour >= 12 && hour < 18) {
+        basePos = dayPos;
+      } else if (hour >= 18 && hour < 24) {
+        basePos = eveningPos;
+      } else {
+        basePos = nightPos;
+      }
 
       float rx = random(-spread, spread);
       float ry = random(-spread, spread);
@@ -57,7 +65,8 @@ class VisualiseSongs {
   color genreColour(String g) {
     if (g.equals("Pop")) return color(200, 0, 255);
     if (g.equals("Rock")) return color(255, 0, 0);
-    if (g.equals("Indie")) return color(0, 255, 200);
+    if (g.equals("Indie")) return color(255, 255, 0);
+    if (g.equals("Electronic")) return color(0, 255, 200);
 
     return color(200); // Gray if unknown
   }
@@ -65,21 +74,21 @@ class VisualiseSongs {
   void drawStar(color colour, float size) {
 
     blendMode(BLEND);
-    
+
     fill(colour);
     noStroke();
 
     beginShape();
     vertex(0, -size); // top
-    vertex(size * 0.15, -size * 0.25);  
+    vertex(size * 0.15, -size * 0.25);
     vertex(size * 0.6, 0); // right
-    vertex(size * 0.15, size * 0.25);  
+    vertex(size * 0.15, size * 0.25);
     vertex(0, size); // bottom
-    vertex(-size * 0.15, size * 0.25);  
+    vertex(-size * 0.15, size * 0.25);
     vertex(-size * 0.6, 0); // left
-    vertex(-size * 0.15, -size * 0.25);  
+    vertex(-size * 0.15, -size * 0.25);
     endShape(CLOSE);
-    
+
     blendMode(ADD);
   }
 
@@ -93,9 +102,9 @@ class VisualiseSongs {
       translate(s.pos.x, s.pos.y, s.pos.z);
 
       color colour = genreColour(s.genre);
-      
+
       rotateY(-camAngle);
-      
+
       drawStar(colour, 6);
       drawStar(color(255, 255, 255, 230), 5);
 
