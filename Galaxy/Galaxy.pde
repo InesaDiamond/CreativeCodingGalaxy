@@ -156,7 +156,7 @@ void draw() {
   greenNeb.create(nebTex, t, camAngle);
   blueNeb.create(nebTex, t, camAngle);
 
-  vis.visualise(camAngle);
+  vis.visualise(camAngle, t);
 
   for (int i = 0; i < NUM_STARS; i++) {
     pushMatrix();

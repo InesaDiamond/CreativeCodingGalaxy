@@ -35,7 +35,7 @@ class VisualiseSongs {
   // Assign permanent random positions to each song within correct nebula
   void assignPositions() {
 
-    float spread = 120; // Change later maybe
+    float spread = 200; // Change later maybe
 
     for (Song s : songs) {
       PVector basePos; // Base position
@@ -53,11 +53,14 @@ class VisualiseSongs {
         basePos = nightPos;
       }
 
-      float rx = random(-spread, spread);
-      float ry = random(-spread, spread);
-      float rz = random(-spread, spread);
+      /*
+       Random point inside sphere
+       Power to stop stars all clumping in the centre
+       */
+      PVector offset = PVector.random3D();
+      offset.mult(pow(random(1), 0.6) * spread);
 
-      s.pos = new PVector(basePos.x + rx, basePos.y + ry, basePos.z + rz);
+      s.pos = PVector.add(basePos, offset);
     }
   }
 
@@ -93,7 +96,7 @@ class VisualiseSongs {
   }
 
   // Places the "stars" in the correct place
-  void visualise(float camAngle) {
+  void visualise(float camAngle, float t) {
 
     for (Song s : songs) {
 
@@ -105,8 +108,12 @@ class VisualiseSongs {
 
       rotateY(-camAngle);
 
-      drawStar(colour, 6);
-      drawStar(color(255, 255, 255, 230), 5);
+      // Star shrink and expand
+      float twinkle = 1 + 0.4 * sin(t * 7 + s.pos.x * 0.1 + s.pos.y * 0.1);
+      float starSize = 4 * twinkle;
+
+      drawStar(colour, starSize);
+      drawStar(color(255, 255, 255, 230), starSize * 0.83);
 
       popMatrix();
     }
